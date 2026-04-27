@@ -1,0 +1,81 @@
+import React, { useState, useEffect } from 'react';
+import { Sun, Moon, Phone, Calendar, MessageCircle } from 'lucide-react';
+
+
+const WHATSAPP = "https://wa.me/522214139436?text=Hola,%20quiero%20más%20clientes";
+
+
+const CALENDLY = "https://calendly.com/raul-iturrieta-raudaagencia/asesoria";
+
+export default function App() {
+  const [dark, setDark] = useState(true);
+
+  useEffect(() => {
+    document.documentElement.classList.toggle('dark', dark);
+  }, [dark]);
+
+  return (
+    <div className={`${dark ? 'bg-black text-white' : 'bg-white text-black'} min-h-screen`}>
+
+      {/* NAV */}
+      <nav className="fixed top-0 w-full flex justify-between p-4 bg-black/80 backdrop-blur">
+        <h1 className="font-bold">RAUDA</h1>
+        <button onClick={()=>setDark(!dark)}>
+          {dark ? <Sun/> : <Moon/>}
+        </button>
+      </nav>
+
+      {/* HERO */}
+      <section className="pt-32 text-center px-4">
+        <h1 className="text-5xl font-bold mb-4">
+          Más clientes, menos humo
+        </h1>
+
+        <p className="mb-8">
+          Estrategias reales para crecer tu negocio
+        </p>
+
+        <div className="flex flex-col md:flex-row gap-4 justify-center">
+
+          <a href={WHATSAPP} target="_blank"
+            className="bg-green-500 px-6 py-3 rounded-xl flex items-center gap-2 justify-center">
+            <Phone/> WhatsApp
+          </a>
+
+          <a href={CALENDLY} target="_blank"
+            className="border px-6 py-3 rounded-xl flex items-center gap-2 justify-center">
+            <Calendar/> Agendar
+          </a>
+
+        </div>
+      </section>
+
+      {/* FORM */}
+      <section className="p-10 text-center">
+        <h2 className="text-2xl mb-4">Déjanos tus datos</h2>
+
+        <form onSubmit={(e)=>{e.preventDefault(); alert("Lead enviado 🚀")}}
+          className="max-w-md mx-auto space-y-4">
+
+          <input required placeholder="Nombre"
+            className="w-full p-3 rounded text-black"/>
+
+          <input required placeholder="Teléfono"
+            className="w-full p-3 rounded text-black"/>
+
+          <button className="bg-blue-600 text-white w-full p-3 rounded">
+            Enviar
+          </button>
+
+        </form>
+      </section>
+
+      {/* BOTÓN WHATS */}
+      <a href={WHATSAPP}
+        className="fixed bottom-6 right-6 bg-green-500 p-4 rounded-full">
+        <MessageCircle/>
+      </a>
+
+    </div>
+  );
+}
